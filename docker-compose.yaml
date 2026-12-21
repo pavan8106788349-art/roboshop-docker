@@ -18,6 +18,14 @@ services:
     depends_on:
       - redis
 
+  cart:
+    build:
+      dockerfile: ./cart
+    image: pavankumarsri/cart:1.0.0
+    container_name: cart
+    depends_on:
+    - redis  
+
   mongodb:
     build:
       context: ./mongodb
@@ -34,6 +42,7 @@ services:
     depends_on:
       - catalogue
       - user
+      - cart
     ports:
       - "80:80"
 
