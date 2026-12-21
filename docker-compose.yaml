@@ -2,26 +2,25 @@
 services:
   catalogue:
     build:
-      dockerfile: catalogue.Dockerfile
+      dockerfile: ./catalogue
     image: pavankumarsri/catalogue:1.0.0
     container_name: catalogue
     depends_on:
     - mongodb
   user:
     build:
-      dockerfile: user.Dockerfile
+      dockerfile: ./user
     image: pavankumarsri/user:1.0.0
     container_name: user
     depends_on:
     - redis    
   mongodb:
     build:
-      dockerfile: mongodb.Dockerfile
+      dockerfile: ./mongodb
     image: pavankumarsri/mongodb:1.0.0
     container_name: mongodb
   frontend:
-    build:
-      dockerfile: frontend.Dockerfile
+    build: ./frontend
     image: pavankumarsri/frontend:1.0.0
     container_name: frontend
     depends_on:
