@@ -19,12 +19,13 @@ services:
       - redis
 
   cart:
-    build:
-      dockerfile: ./cart
-    image: pavankumarsri/cart:1.0.0
-    container_name: cart
-    depends_on:
-    - redis  
+  build:
+    context: ./cart
+    dockerfile: dockerfile
+  image: pavankumarsri/cart:1.0.0
+  container_name: cart
+  depends_on:
+    - redis
 
   mongodb:
     build:
