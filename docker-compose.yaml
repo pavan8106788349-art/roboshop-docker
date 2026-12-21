@@ -1,22 +1,23 @@
+
 services:
   catalogue:
     build:
-      context: ./catalogue
-      dockerfile: Dockerfile
+      dockerfile: catalogue.Dockerfile
     image: pavankumarsri/catalogue:1.0.0
     container_name: catalogue
     depends_on:
-      - mongodb
+    - mongodb
 
   mongodb:
     build:
-      context: ./mongodb
-      dockerfile: Dockerfile
+      dockerfile: mongodb.Dockerfile
     image: pavankumarsri/mongodb:1.0.0
     container_name: mongodb
+   
 
 networks:
   default:
     name: roboshop
-    driver: bridge
-    external: true
+    external: false
+
+
