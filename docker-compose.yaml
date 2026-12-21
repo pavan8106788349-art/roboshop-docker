@@ -7,12 +7,29 @@ services:
     container_name: catalogue
     depends_on:
     - mongodb
-
+  user:
+    build:
+      dockerfile: user.Dockerfile
+    image: pavankumarsri/user:1.0.0
+    container_name: user
+    depends_on:
+    - redis    
   mongodb:
     build:
       dockerfile: mongodb.Dockerfile
     image: pavankumarsri/mongodb:1.0.0
     container_name: mongodb
+  frontend:
+    build:
+      dockerfile: frontend.Dockerfile
+    image: pavankumarsri/frontend:1.0.0
+    container_name: frontend
+    depends_on:
+    - catalogue
+    - user    
+  redis:
+    image: redis:7.0
+    container_name: redis  
    
 
 networks:
