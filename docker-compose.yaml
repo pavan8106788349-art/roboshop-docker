@@ -26,7 +26,9 @@ services:
     container_name: frontend
     depends_on:
     - catalogue
-    - user    
+    - user
+    ports:
+    - 80:80    
   redis:
     image: redis:7.0
     container_name: redis  
