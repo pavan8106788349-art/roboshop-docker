@@ -25,6 +25,15 @@ services:
     container_name: cart
     depends_on:
       - redis
+  
+  cart:
+    build:
+      context: ./shipping
+      dockerfile: dockerfile
+    image: pavankumarsri/shipping:1.0.0
+    container_name: shipping
+    depends_on:
+      - mysql
 
   mongodb:
     build:
@@ -43,6 +52,7 @@ services:
       - catalogue
       - user
       - cart
+      - shipping
     ports:
       - "80:80"
 
