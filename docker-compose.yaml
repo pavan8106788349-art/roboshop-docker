@@ -63,6 +63,8 @@ services:
       dockerfile: Dockerfile
     image: pavankumarsri/mongodb:1.0.0
     container_name: mongodb
+    volumes:
+    - mongodb:/data/db
 
   frontend:
     build:
@@ -82,6 +84,8 @@ services:
   redis:
     image: redis:7.0
     container_name: redis
+    volumes:
+    - redis:/data
 
   mysql:
     build:
@@ -89,16 +93,25 @@ services:
       dockerfile: Dockerfile
     image: pavankumarsri/mysql:1.0.0
     container_name: mysql
+    volumes:
+    - mysql:/var/lib/mysql
   rabbitmq:
     image: rabbitmq:3
     environment:
       RABBITMQ_DEFAULT_USER: roboshop
       RABBITMQ_DEFAULT-PASS: roboshop123
-    container_name: rabbitmq    
+    container_name: rabbitmq  
+    volumes:
+    - rabbitmq:/var/lib/rabitmq  
 
 networks:
   default:
     name: roboshop
     external: true
+volumes:
+  mongodb: # docker volume create mongodb
+  redis:
+  mysql:
+  rabbitmq:    
 
 
