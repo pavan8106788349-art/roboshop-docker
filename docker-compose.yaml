@@ -41,8 +41,8 @@ services:
   payment:
     build:
       context: ./payment
-      dockerfile: dockerfile
-    image: pavankumarsi/payment:1.0.0
+      dockerfile: Dockerfile
+    image: pavankumarsri/payment:1.0.0
     container_name: payment
     environment:
       CART_HOST: "cart"
@@ -52,10 +52,10 @@ services:
       AMQP_HOST: "rabbitmq"
       AMQP_USER: "roboshop"
       AMQP_PASS: "roboshop123"
-    dpends_on:
-    - rabbitmq
-    - cart
-    - user      
+    depends_on:
+      - rabbitmq
+      - cart
+      - user   
 
   mongodb:
     build:
